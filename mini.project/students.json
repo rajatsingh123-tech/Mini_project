@@ -1,0 +1,52 @@
+{
+  "students": [
+    {
+      "id": "S2023001",
+      "name": "John Doe",
+      "email": "john.doe@university.edu",
+      "department": "Computer Science",
+      "semester": "Spring 2024",
+      "year": 3,
+      "enrollment_date": "2022-09-01",
+      "advisor": "Dr. Alan Smith",
+      "contact": "+1-555-0101",
+      "address": "123 University Ave, Campus City",
+      "emergency_contact": "Jane Doe (Mother) +1-555-0102",
+      "gpa": 3.75,
+      "total_credits": 90,
+      "status": "active"
+    },
+    {
+      "id": "S2023002",
+      "name": "Jane Smith",
+      "email": "jane.smith@university.edu",
+      "department": "Mathematics",
+      "semester": "Spring 2024",
+      "year": 2,
+      "enrollment_date": "2023-01-15",
+      "advisor": "Prof. Sarah Johnson",
+      "contact": "+1-555-0202",
+      "address": "456 College Blvd, Campus City",
+      "emergency_contact": "John Smith (Father) +1-555-0203",
+      "gpa": 3.92,
+      "total_credits": 60,
+      "status": "active"
+    },
+    {
+      "id": "S2023003",
+      "name": "Robert Johnson",
+      "email": "robert.johnson@university.edu",
+      "department": "Physics",
+      "semester": "Spring 2024",
+      "year": 4,
+      "enrollment_date": "2021-08-20",
+      "advisor": "Dr. Michael Brown",
+      "contact": "+1-555-0303",
+      "address": "789 Science Park, Campus City",
+      "emergency_contact": "Mary Johnson (Sister) +1-555-0304",
+      "gpa": 3.45,
+      "total_credits": 120,
+      "status": "active"
+    }
+  ]
+}

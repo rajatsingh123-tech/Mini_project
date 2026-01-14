@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Analytics System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Auth Check Script -->
+    <script>
+        // Check authentication before loading page
+        (function checkAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const lastActivity = localStorage.getItem('lastActivity');
+            
+            if (!isLoggedIn || !lastActivity) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Check session timeout (8 hours)
+            const now = new Date().getTime();
+            const elapsed = now - parseInt(lastActivity);
+            const sessionTimeout = 8 * 60 * 60 * 1000;
+            
+            if (elapsed > sessionTimeout) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update activity time
+            localStorage.setItem('lastActivity', now.toString());
+        })();
+    </script>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>Student Analytics</h2>
+                </div>
+                
+                <div class="user-profile-sidebar">
+                    <div class="profile-avatar" id="sidebarAvatar">JD</div>
+                    <div class="profile-info">
+                        <h4 id="sidebarUserName">John Doe</h4>
+                        <p id="sidebarUserDept">Computer Science</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> <span>Performance</span></a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> <span>Courses</span></a></li>
+                    <li><a href="#"><i class="fas fa-calendar-check"></i> <span>Attendance</span></a></li>
+                    <li><a href="#"><i class="fas fa-tasks"></i> <span>Assignments</span></a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> <span>Reports</span></a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i> <span>Notifications</span></a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> <span>Schedule</span></a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search courses, assignments, grades...">
+                </div>
+                
+                <div class="top-bar-actions">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    
+                    <div class="user-menu">
+                        <button class="user-menu-btn">
+                            <div class="user-avatar" id="topBarAvatar">JD</div>
+                            <div class="user-info">
+                                <span id="topBarUserName">John Doe</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </button>
+                        
+                        <div class="user-menu-dropdown">
+                            <a href="#"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                            <hr>
+                            <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <h1 id="welcomeMessage">Welcome back, John!</h1>
+                    <p id="dashboardDate">Here's your academic performance overview for Spring 2024</p>
+                </section>
+
+                <!-- Stats Grid -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon gpa">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="currentGPA">3.75</h3>
+                            <p>Current GPA</p>
+                            <small>↑ 0.15 from last semester</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon attendance">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="attendanceRate">94%</h3>
+                            <p>Attendance Rate</p>
+                            <small>2 classes missed this semester</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon rank">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="classRank">#12</h3>
+                            <p>Class Rank</p>
+                            <small>Top 15% of 250 students</small>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon progress">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="progressRate">87%</h3>
+                            <p>Overall Progress</p>
+                            <small>On track to graduate</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-container">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>GPA Trend (Last 4 Semesters)</h3>
+                            <select id="gpaTimeframe" onchange="updateGPAChart()">
+                                <option value="semester">By Semester</option>
+                                <option value="month">By Month</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="gpaChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Grade Distribution</h3>
+                            <select id="courseFilter" onchange="updateGradeChart()">
+                                <option value="all">All Courses</option>
+                                <option value="current">Current Semester</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="gradeChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Courses Table -->
+                <section class="courses-table">
+                    <div class="section-header">
+                        <h3>Current Courses & Performance</h3>
+                        <button class="view-all-btn">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Name</th>
+                                    <th>Instructor</th>
+                                    <th>Current Grade</th>
+                                    <th>Status</th>
+                                    <th>Next Assignment</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTableBody">
+                                <!-- Will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Recommendations -->
+                <section class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <h4>📚 Improve in Data Structures</h4>
+                        <p>Your quiz scores in Data Structures are below class average. Consider attending extra help sessions on Tuesdays at 3 PM in CS Building 101.</p>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <h4>⏰ Time Management</h4>
+                        <p>You've submitted 3 assignments late this semester. Try using the Pomodoro technique (25 min work, 5 min break) to improve focus.</p>
+                    </div>
+                    
+                    <div class="recommendation-card">
+                        <h4>🎯 Career Suggestion</h4>
+                        <p>Based on your strong performance in AI courses, consider applying for research assistant positions with Dr. Davis.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Dashboard specific JavaScript
+        let gpaChart, gradeChart;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize dashboard
+            initDashboard();
+            
+            // Load user data
+            loadUserData();
+            
+            // Initialize charts
+            initCharts();
+            
+            // Load courses data
+            loadCoursesData();
+            
+            // Setup auto-refresh every 5 minutes
+            setInterval(updateDashboardData, 5 * 60 * 1000);
+        });
+        
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            
+            if (userData) {
+                // Update sidebar
+                document.getElementById('sidebarUserName').textContent = userData.name;
+                document.getElementById('sidebarUserDept').textContent = userData.department;
+                document.getElementById('sidebarAvatar').textContent = userData.avatar || 
+                    userData.name.split(' ').map(n => n[0]).join('');
+                
+                // Update top bar
+                document.getElementById('topBarUserName').textContent = userData.name;
+                document.getElementById('topBarAvatar').textContent = userData.avatar || 
+                    userData.name.split(' ').map(n => n[0]).join('');
+                
+                // Update welcome message
+                const hour = new Date().getHours();
+                let greeting = 'Good ';
+                if (hour < 12) greeting += 'morning';
+                else if (hour < 18) greeting += 'afternoon';
+                else greeting += 'evening';
+                
+                document.getElementById('welcomeMessage').textContent = 
+                    `${greeting}, ${userData.name.split(' ')[0]}!`;
+                
+                // Update date
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const today = new Date().toLocaleDateString('en-US', options);
+                document.getElementById('dashboardDate').textContent = 
+                    `Today is ${today}. Here's your academic performance overview.`;
+            }
+        }
+        
+        function initCharts() {
+            // GPA Chart
+            const gpaCtx = document.getElementById('gpaChart').getContext('2d');
+            gpaChart = new Chart(gpaCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Fall 2022', 'Spring 2023', 'Fall 2023', 'Spring 2024'],
+                    datasets: [{
+                        label: 'GPA',
+                        data: [3.4, 3.6, 3.6, 3.75],
+                        borderColor: '#4361ee',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: '#4361ee',
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 3.0,
+                            max: 4.0,
+                            ticks: {
+                                stepSize: 0.2,
+                                callback: function(value) {
+                                    return value.toFixed(1);
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `GPA: ${context.parsed.y.toFixed(2)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Grade Chart
+            const gradeCtx = document.getElementById('gradeChart').getContext('2d');
+            gradeChart = new Chart(gradeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['A', 'B', 'C', 'D', 'F'],
+                    datasets: [{
+                        label: 'Number of Courses',
+                        data: [3, 2, 1, 0, 0],
+                        backgroundColor: [
+                            '#2ecc71', '#3498db', '#f1c40f', '#e67e22', '#e74c3c'
+                        ],
+                        borderColor: [
+                            '#27ae60', '#2980b9', '#f39c12', '#d35400', '#c0392b'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 8,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.label}: ${context.parsed.y} course(s)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateGPAChart() {
+            const timeframe = document.getElementById('gpaTimeframe').value;
+            
+            if (timeframe === 'month') {
+                gpaChart.data.labels = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+                gpaChart.data.datasets[0].data = [3.6, 3.65, 3.7, 3.72, 3.74, 3.75];
+            } else {
+                gpaChart.data.labels = ['Fall 2022', 'Spring 2023', 'Fall 2023', 'Spring 2024'];
+                gpaChart.data.datasets[0].data = [3.4, 3.6, 3.6, 3.75];
+            }
+            
+            gpaChart.update();
+        }
+        
+        function updateGradeChart() {
+            const filter = document.getElementById('courseFilter').value;
+            
+            if (filter === 'current') {
+                gradeChart.data.datasets[0].data = [2, 2, 1, 0, 0];
+            } else {
+                gradeChart.data.datasets[0].data = [3, 2, 1, 0, 0];
+            }
+            
+            gradeChart.update();
+        }
+        
+        function loadCoursesData() {
+            // In a real app, this would be an API call
+            const courses = [
+                { code: "CS301", name: "Data Structures", instructor: "Dr. Smith", grade: "B+", status: "needs-work", nextAssignment: "Mar 15" },
+                { code: "CS305", name: "Algorithms", instructor: "Prof. Johnson", grade: "A-", status: "on-track", nextAssignment: "Mar 18" },
+                { code: "MATH202", name: "Discrete Mathematics", instructor: "Dr. Williams", grade: "A", status: "on-track", nextAssignment: "Mar 20" },
+                { code: "CS310", name: "Database Systems", instructor: "Prof. Brown", grade: "B", status: "on-track", nextAssignment: "Mar 22" },
+                { code: "AI201", name: "Intro to AI", instructor: "Dr. Davis", grade: "A-", status: "on-track", nextAssignment: "Mar 25" },
+                { code: "ENG101", name: "Technical Writing", instructor: "Prof. Miller", grade: "C+", status: "at-risk", nextAssignment: "Mar 16" }
+            ];
+            
+            const tableBody = document.getElementById('coursesTableBody');
+            tableBody.innerHTML = '';
+            
+            courses.forEach(course => {
+                const gradeClass = `grade-${course.grade[0].toLowerCase()}`;
+                const statusText = course.status === 'on-track' ? 'On Track' : 
+                                 course.status === 'needs-work' ? 'Needs Work' : 'At Risk';
+                
+                const row = `
+                    <tr>
+                        <td><strong>${course.code}</strong></td>
+                        <td>${course.name}</td>
+                        <td>${course.instructor}</td>
+                        <td><span class="grade-badge ${gradeClass}">${course.grade}</span></td>
+                        <td>
+                            <div class="status-indicator">
+                                <span class="status-dot ${course.status}"></span>
+                                ${statusText}
+                            </div>
+                        </td>
+                        <td>${course.nextAssignment}</td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+        
+        function updateDashboardData() {
+            // Update last activity time
+            localStorage.setItem('lastActivity', new Date().getTime());
+            
+            // Simulate data updates
+            const attendanceElement = document.getElementById('attendanceRate');
+            let currentAttendance = parseFloat(attendanceElement.textContent);
+            
+            // Small random fluctuation for demo
+            const change = (Math.random() - 0.5) * 0.2;
+            const newAttendance = Math.min(100, Math.max(85, currentAttendance + change));
+            
+            attendanceElement.textContent = newAttendance.toFixed(1) + '%';
+            
+            // Show notification
+            Utils.showNotification('Dashboard data updated', 'info', 2000);
+        }
+    </script>
+</body>
+</html>

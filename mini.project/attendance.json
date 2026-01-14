@@ -1,0 +1,229 @@
+{
+  "attendance_records": [
+    {
+      "student_id": "S2023001",
+      "course_code": "CS301",
+      "semester": "Spring 2024",
+      "records": [
+        {
+          "date": "2024-01-15",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-17",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-22",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-24",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-29",
+          "status": "absent",
+          "time": "10:00 AM",
+          "notes": "Medical leave"
+        },
+        {
+          "date": "2024-01-31",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-05",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-07",
+          "status": "late",
+          "time": "10:15 AM",
+          "notes": "Traffic delay"
+        },
+        {
+          "date": "2024-02-12",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-14",
+          "status": "present",
+          "time": "10:00 AM",
+          "notes": ""
+        }
+      ],
+      "summary": {
+        "total_classes": 30,
+        "present": 27,
+        "absent": 2,
+        "late": 1,
+        "attendance_rate": 90.0,
+        "excused_absences": 1
+      }
+    },
+    {
+      "student_id": "S2023001",
+      "course_code": "CS305",
+      "semester": "Spring 2024",
+      "records": [
+        {
+          "date": "2024-01-16",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-18",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-23",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-25",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-30",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-01",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-06",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-08",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-13",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-15",
+          "status": "present",
+          "time": "2:00 PM",
+          "notes": ""
+        }
+      ],
+      "summary": {
+        "total_classes": 28,
+        "present": 28,
+        "absent": 0,
+        "late": 0,
+        "attendance_rate": 100.0,
+        "excused_absences": 0
+      }
+    },
+    {
+      "student_id": "S2023001",
+      "course_code": "MATH202",
+      "semester": "Spring 2024",
+      "records": [
+        {
+          "date": "2024-01-15",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-17",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-19",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-22",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-24",
+          "status": "absent",
+          "time": "9:00 AM",
+          "notes": "Family emergency"
+        },
+        {
+          "date": "2024-01-26",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-29",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-01-31",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-02",
+          "status": "present",
+          "time": "9:00 AM",
+          "notes": ""
+        },
+        {
+          "date": "2024-02-05",
+          "status": "late",
+          "time": "9:10 AM",
+          "notes": "Public transport delay"
+        }
+      ],
+      "summary": {
+        "total_classes": 45,
+        "present": 42,
+        "absent": 2,
+        "late": 1,
+        "attendance_rate": 93.3,
+        "excused_absences": 1
+      }
+    }
+  ]
+}
